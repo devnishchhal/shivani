@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Valentine's Day Shivani ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            color: white;
+            text-align: center;
+            background: radial-gradient(circle at top, #3b1d5a 0%, #1a0633 45%, #000 100%);
+            overflow-x: hidden;
+        }
+
+        /* Galaxy */
+        #galaxy {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        /* Global Title */
+        .globalLogo {
+            position: fixed;
+            top: 20px;
+            width: 100%;
+            font-family: 'Great Vibes', cursive;
+            font-size: 64px;
+            background: linear-gradient(45deg, #ff4b6e, #ff9acb, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px #ff4b6e;
+            z-index: 20;
+        }
+
+        /* Front Screen */
+        #frontScreen {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(6px);
+            transition: opacity 0.8s ease;
+            z-index: 10;
+        }
+
+        .frontBox {
+            padding: 60px 90px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 60px rgba(255, 75, 110, 0.4);
+        }
+
+        .frontBox h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 62px;
+        }
+
+        .frontBox p {
+            font-size: 26px;
+            letter-spacing: 3px;
+            color: #ffb6d9;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%,100% { opacity: 0.4 }
+            50% { opacity: 1 }
+        }
+
+        /* Proposal Section */
+        #proposal {
+            display: none;
+            margin-top: 200px;
+            padding-bottom: 150px;
+        }
+
+        #proposal h2 {
+            font-size: 46px;
+        }
+
+        .ring {
+            font-size: 90px;
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg) }
+            to { transform: rotate(360deg) }
+        }
+
+        .buttonContainer {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 25px;
+            transform: translateX(-50px);
+            position: relative;
+        }
+
+        button {
+            padding: 16px 42px;
+            font-size: 26px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .yes {
+            background: #ff4b6e;
+            color: white;
+            box-shadow: 0 0 25px #ff4b6e;
+        }
+
+        .yes:hover { transform: scale(1.1); }
+
+        .no {
+            background: #444;
+            color: white;
+            position: relative;
+        }
+
+        #envelope { display: none; margin-top: 40px; }
+
+        .envelope-box {
+            width: 260px;
+            height: 140px;
+            background: #ff4b6e;
+            border-radius: 18px;
+            line-height: 140px;
+            margin: auto;
+            cursor: pointer;
+            font-size: 22px;
+            box-shadow: 0 0 35px pink;
+        }
+
+        #message {
+            display: none;
+            margin-top: 40px;
+            font-size: 30px;
+        }
+
+        #surprise {
+            display: none;
+            margin-top: 25px;
+            background: #ff1e56;
+        }
+
+        #photo {
+            display: none;
+            margin-top: 40px;
+        }
+
+        #photo img {
+            width: 320px;
+            border-radius: 25px;
+            box-shadow: 0 0 40px #ff4b6e;
+        }
+
+        #couponMessage {
+            display: none;
+            margin-top: 40px;
+            font-size: 32px;
+            color: #ffd700;
+            text-shadow: 0 0 15px gold;
+        }
+
+        /* Floating Hearts */
+        .floatingHeart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 24px;
+            opacity: 0.7;
+            animation: rise 6s linear forwards;
+        }
+
+        @keyframes rise {
+            to { transform: translateY(-120vh); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<canvas id="galaxy"></canvas>
+<h1 class="globalLogo">Happy Valentine's Day Shivani ❤️</h1>
+
+<div id="frontScreen">
+    <div class="frontBox">
+        <h2>For My Special Shivani ❤️</h2>
+        <p>✨ Click Anywhere On The Screen ✨</p>
+    </div>
+</div>
+
+<div id="proposal">
+    <div class="ring">💍</div>
+    <h2>Will You Be My Valentine?</h2>
+
+    <div class="buttonContainer">
+        <button class="yes" id="yesBtn">Yes ❤️</button>
+        <button class="no" id="noBtn">No 😢</button>
+    </div>
+
+    <div id="envelope">
+        <div class="envelope-box" id="openEnvelope">Click To Open 💌</div>
+    </div>
+
+    <div id="message">
+        Shivani, you are my universe, my today, my forever 💖✨
+    </div>
+
+    <button id="surprise">Click For Surprise 🎆</button>
+
+    <div id="couponMessage">
+        🎁 You received a coupon to purchase a handbag 👜✨
+    </div>
+
+    <div id="photo">
+        <img src="couple.jpg">
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="tumsehi.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const frontScreen=document.getElementById("frontScreen");
+const proposal=document.getElementById("proposal");
+const bgMusic=document.getElementById("bgMusic");
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const envelope=document.getElementById("envelope");
+const openEnvelopeBtn=document.getElementById("openEnvelope");
+const message=document.getElementById("message");
+const surprise=document.getElementById("surprise");
+const photo=document.getElementById("photo");
+const couponMessage=document.getElementById("couponMessage");
+
+/* Start */
+frontScreen.addEventListener("click",()=>{
+    frontScreen.style.opacity=0;
+    setTimeout(()=>{
+        frontScreen.style.display="none";
+        proposal.style.display="block";
+        bgMusic.currentTime=30;
+        bgMusic.play();
+    },800);
+});
+
+/* YES */
+let yesClicked=false;
+yesBtn.addEventListener("click",()=>{
+    if(yesClicked) return;
+    yesClicked=true;
+    yesBtn.disabled=true;
+    fireworks();
+    envelope.style.display="block";
+});
+
+/* NO EVADES */
+document.addEventListener("mousemove",(e)=>{
+    const rect=noBtn.getBoundingClientRect();
+    const distance=Math.hypot(
+        e.clientX-(rect.left+rect.width/2),
+        e.clientY-(rect.top+rect.height/2)
+    );
+
+    if(distance<100){
+        const margin=20;
+        const maxX=window.innerWidth-noBtn.offsetWidth-margin;
+        const maxY=window.innerHeight-noBtn.offsetHeight-margin;
+        const randomX=Math.random()*maxX;
+        const randomY=Math.random()*maxY;
+
+        noBtn.style.position="fixed";
+        noBtn.style.left=randomX+"px";
+        noBtn.style.top=randomY+"px";
+    }
+});
+
+/* Envelope */
+openEnvelopeBtn.addEventListener("click",()=>{
+    envelope.style.display="none";
+    message.style.display="block";
+    photo.style.display="block";
+    setTimeout(()=>surprise.style.display="inline-block",30000);
+});
+
+/* Surprise */
+surprise.addEventListener("click",()=>{
+    couponMessage.style.display="block";
+});
+
+/* Fireworks */
+function fireworks(){
+    for(let i=0;i<80;i++){
+        let s=document.createElement("div");
+        s.style.position="fixed";
+        s.style.width="6px";
+        s.style.height="6px";
+        s.style.background="white";
+        s.style.left="50%";
+        s.style.top="50%";
+        s.style.transition="1s";
+        document.body.appendChild(s);
+
+        setTimeout(()=>{
+            s.style.left=Math.random()*100+"vw";
+            s.style.top=Math.random()*100+"vh";
+            s.style.opacity=0;
+        },10);
+
+        setTimeout(()=>s.remove(),1000);
+    }
+}
+</script>
+
+</body>
+</html>
